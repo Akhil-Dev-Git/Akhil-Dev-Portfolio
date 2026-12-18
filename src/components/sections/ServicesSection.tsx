@@ -17,7 +17,7 @@ const services = [
   { name: "Cloud Solutions", icon: <Cloud className="w-6 h-6" /> },
 ];
 
-export default function ServicesSection() {
+export default function ServicesSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" } = {}) {
   return (
     <section id="services" className="w-full py-32 bg-transparent relative overflow-hidden border-t border-glass-border">
       {/* Abstract blurred background shapes */}
@@ -28,19 +28,29 @@ export default function ServicesSection() {
         
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
           <div className="max-w-2xl">
-            <motion.h2 
-              initial={{ opacity: 0, x: -100 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, margin: "0px" }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold font-heading mb-6 text-white"
-            >
-              Services & <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-text-muted to-white">
-                Capabilities.
-              </span>
-              <span className="sr-only"> - P Akhil Dev (PAKHILDEV) Services</span>
-            </motion.h2>
+            {headingAs === "h1" ? (
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-heading mb-6 text-white">
+                Services &amp; <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-text-muted to-white">
+                  Capabilities.
+                </span>
+                <span className="sr-only"> - P Akhil Dev (PAKHILDEV) Services</span>
+              </h1>
+            ) : (
+              <motion.h2 
+                initial={{ opacity: 0, x: -100 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, margin: "0px" }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                className="text-4xl md:text-5xl lg:text-6xl font-bold font-heading mb-6 text-white"
+              >
+                Services &amp; <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-text-muted to-white">
+                  Capabilities.
+                </span>
+                <span className="sr-only"> - P Akhil Dev (PAKHILDEV) Services</span>
+              </motion.h2>
+            )}
             <motion.p
               initial={{ opacity: 0, x: -100 }}
               whileInView={{ opacity: 1, x: 0 }}

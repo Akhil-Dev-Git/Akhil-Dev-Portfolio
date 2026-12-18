@@ -5,7 +5,7 @@ import SkillsSection from "@/components/sections/SkillsSection";
 export default function AboutPage() {
   return (
     <main className="flex flex-col min-h-screen overflow-x-hidden w-full relative pt-24">
-      <AboutSection />
+      <AboutSection headingAs="h1" />
       <ExperienceSection />
       <SkillsSection />
     </main>

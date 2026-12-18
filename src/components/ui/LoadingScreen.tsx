@@ -82,9 +82,9 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
             </div>
 
             {/* Typography */}
-            <h2 className="text-lg font-medium text-white/90 tracking-widest uppercase mb-2 font-sans">
+            <p className="text-lg font-medium text-white/90 tracking-widest uppercase mb-2 font-sans">
               Portfolio
-            </h2>
+            </p>
             <p className="text-xs text-white/50 tracking-wider mb-8 font-sans">
               Preparing Experience...
             </p>

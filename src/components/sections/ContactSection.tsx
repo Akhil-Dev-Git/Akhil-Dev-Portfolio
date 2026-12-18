@@ -94,7 +94,7 @@ function NeuralCore() {
   );
 }
 
-export default function ContactSection() {
+export default function ContactSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" } = {}) {
   const [formState, setFormState] = useState<'idle' | 'submitting' | 'success'>('idle');
   const [time, setTime] = useState<Date | null>(null);
 
@@ -156,19 +156,29 @@ export default function ContactSection() {
             Available For Opportunities
           </motion.div>
           
-          <motion.h2 
-            initial={{ opacity: 0, x: -100 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, margin: "0px" }}
-            transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
-            className="text-5xl md:text-7xl font-bold font-heading text-white mb-6"
-          >
-            Let&apos;s Build <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent-secondary">
-              Something Extraordinary.
-            </span>
-            <span className="sr-only"> - Contact P Akhil Dev (PAKHILDEV)</span>
-          </motion.h2>
+          {headingAs === "h1" ? (
+            <h1 className="text-5xl md:text-7xl font-bold font-heading text-white mb-6">
+              Let&apos;s Build <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent-secondary">
+                Something Extraordinary.
+              </span>
+              <span className="sr-only"> - Contact P Akhil Dev (PAKHILDEV)</span>
+            </h1>
+          ) : (
+            <motion.h2 
+              initial={{ opacity: 0, x: -100 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, margin: "0px" }}
+              transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
+              className="text-5xl md:text-7xl font-bold font-heading text-white mb-6"
+            >
+              Let&apos;s Build <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent-secondary">
+                Something Extraordinary.
+              </span>
+              <span className="sr-only"> - Contact P Akhil Dev (PAKHILDEV)</span>
+            </motion.h2>
+          )}
 
           <motion.p
             initial={{ opacity: 0, x: -100 }}
